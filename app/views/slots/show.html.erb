@@ -1,0 +1,18 @@
+<% content_for :title, "#{@slot.venue.name}, #{l(@slot.date, format: :long)}" %>
+<h1><%= l @slot.date, format: :long %> at <%= link_to @slot.venue.name, @slot.venue %></h1>
+<p class="meta"><%= @slot.venue.city %> · <%= @slot.venue.capacity %> people · Fee <%= clp(@slot.fee_clp) %></p>
+<% if @slot.notes.present? %><p><%= @slot.notes %></p><% end %>
+
+<% if !@slot.open? %>
+  <p class="flash notice">This date is booked.</p>
+<% elsif @my_booking %>
+  <p>Your band's booking for this date: <%= status_badge(@my_booking) %> · <%= link_to "Dashboard", dashboard_path %></p>
+<% elsif current_band %>
+  <%= form_with url: bookings_path, class: "card form" do |f| %>
+    <%= hidden_field_tag :slot_id, @slot.id %>
+    <label>Message to the venue <%= text_area_tag :message, nil, rows: 3, maxlength: 1000, placeholder: "Who you are, what you play, links to your music" %></label>
+    <%= f.submit "Ask for this date", class: "button" %>
+  <% end %>
+<% elsif !current_user %>
+  <p><%= link_to "Join as a band", new_registration_path(kind: "band") %> or <%= link_to "sign in", new_session_path %> to ask for this date.</p>
+<% end %>

@@ -1,0 +1,19 @@
+<%# locals: (booking:, viewer:, actions: []) %>
+<tr id="<%= dom_id(booking) %>">
+  <td><%= l booking.date, format: :long %></td>
+  <td>
+    <% if viewer == :band %>
+      <%= link_to booking.venue.name, booking.venue %>, <%= booking.venue.city %>
+    <% else %>
+      <%= link_to booking.band.name, booking.band %> (<%= booking.band.genre %>, <%= booking.band.city %>)
+    <% end %>
+  </td>
+  <td><%= clp(booking.slot.fee_clp) %></td>
+  <td class="msg"><%= booking.message %></td>
+  <td><%= status_badge(booking) %></td>
+  <td class="actions">
+    <% actions.each do |action| %>
+      <%= button_to action.to_s.capitalize, polymorphic_path(booking, action: action), class: "button small #{'secondary' unless action == :accept}" %>
+    <% end %>
+  </td>
+</tr>

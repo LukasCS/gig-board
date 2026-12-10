@@ -1,0 +1,26 @@
+<% content_for :title, "Join" %>
+<h1>Join Gig Board</h1>
+<p class="tabs">
+  <%= link_to "I play in a band", new_registration_path(kind: "band"), class: ("active" if @kind == "band") %>
+  <%= link_to "I run a venue", new_registration_path(kind: "venue"), class: ("active" if @kind == "venue") %>
+</p>
+
+<%= render "shared/errors", record: @user %>
+
+<%= form_with url: registration_path, class: "card form" do |f| %>
+  <%= hidden_field_tag :kind, @kind %>
+  <%= fields_for :user, @user do |u| %>
+    <label>Email <%= u.email_field :email_address, required: true, autocomplete: "username" %></label>
+    <label>Password (8 or more characters) <%= u.password_field :password, required: true, autocomplete: "new-password" %></label>
+  <% end %>
+  <% if @kind == "band" %>
+    <%= fields_for :band, @profile do |b| %>
+      <%= render "bands/fields", f: b %>
+    <% end %>
+  <% else %>
+    <%= fields_for :venue, @profile do |v| %>
+      <%= render "venues/fields", f: v %>
+    <% end %>
+  <% end %>
+  <%= f.submit @kind == "band" ? "Create band account" : "Create venue account", class: "button" %>
+<% end %>

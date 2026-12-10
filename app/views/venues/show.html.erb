@@ -1,0 +1,26 @@
+<% content_for :title, @venue.name %>
+<h1><%= @venue.name %></h1>
+<p class="meta"><%= @venue.city %> · <%= @venue.capacity %> people</p>
+<% if @venue.bio.present? %><p class="bio"><%= simple_format(@venue.bio) %></p><% end %>
+<% if current_venue == @venue %><p><%= link_to "Edit profile", edit_venue_path(@venue) %> · <%= link_to "Add an open date", new_slot_path %></p><% end %>
+
+<h2>Open dates</h2>
+<% if @open_slots.empty? %>
+  <p class="empty">No open dates right now.</p>
+<% else %>
+  <table class="list">
+    <thead><tr><th>Date</th><th>Fee</th><th>Notes</th><th></th></tr></thead>
+    <tbody>
+      <% @open_slots.each do |slot| %>
+        <tr><td><%= l slot.date, format: :long %></td><td><%= clp(slot.fee_clp) %></td><td><%= slot.notes %></td><td><%= link_to "Details", slot %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<h2>Upcoming shows</h2>
+<% if @gigs.empty? %>
+  <p class="empty">No confirmed shows yet.</p>
+<% else %>
+  <ul><% @gigs.each do |b| %><li><%= l b.date, format: :long %>: <%= link_to b.band.name, b.band %> (<%= b.band.genre %>)</li><% end %></ul>
+<% end %>

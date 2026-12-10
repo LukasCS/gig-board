@@ -1,0 +1,4 @@
+<label>Venue name <%= f.text_field :name, required: true, maxlength: 80 %></label>
+<label>City <%= f.select :city, NorthernChile::CITIES, prompt: "Choose a city" %></label>
+<label>Capacity (people) <%= f.number_field :capacity, min: 1, max: 100000, required: true %></label>
+<label>About the venue <%= f.text_area :bio, rows: 4, maxlength: 2000 %></label>

@@ -1,0 +1,31 @@
+<section class="hero">
+  <h1>Open dates in northern Chile</h1>
+  <p>Venues post the nights they have free. Bands ask for them. Venues can also invite a band they like.</p>
+</section>
+
+<%= form_with url: root_path, method: :get, class: "filters" do |f| %>
+  <label>City <%= f.select :city, city_options(@city) %></label>
+  <label>From <%= f.date_field :from, value: @from %></label>
+  <label>To <%= f.date_field :to, value: @to %></label>
+  <%= f.submit "Filter", name: nil %>
+<% end %>
+
+<% if @slots.empty? %>
+  <p class="empty">No open dates match. Try another city or date range.</p>
+<% else %>
+  <table class="list">
+    <thead><tr><th>Date</th><th>Venue</th><th>City</th><th>Capacity</th><th>Fee</th><th></th></tr></thead>
+    <tbody>
+      <% @slots.each do |slot| %>
+        <tr id="<%= dom_id(slot) %>">
+          <td><%= l slot.date, format: :long %></td>
+          <td><%= link_to slot.venue.name, slot.venue %></td>
+          <td><%= slot.venue.city %></td>
+          <td><%= slot.venue.capacity %></td>
+          <td><%= clp(slot.fee_clp) %></td>
+          <td><%= link_to "Details", slot %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

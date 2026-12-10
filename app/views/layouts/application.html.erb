@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) ? "#{yield(:title)} · Gig Board" : "Gig Board · bands and venues of northern Chile" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="top">
+      <nav class="wrap">
+        <%= link_to "Gig Board", root_path, class: "brand" %>
+        <%= link_to "Open dates", root_path %>
+        <%= link_to "Bands", bands_path %>
+        <%= link_to "Venues", venues_path %>
+        <span class="spacer"></span>
+        <% if current_user %>
+          <%= link_to "Dashboard", dashboard_path %>
+          <%= link_to current_user.profile&.name || "Me", current_user.profile || dashboard_path %>
+          <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>
+        <% else %>
+          <%= link_to "Sign in", new_session_path %>
+          <%= link_to "Join", new_registration_path, class: "button small" %>
+        <% end %>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <% if notice %><p class="flash notice"><%= notice %></p><% end %>
+      <% if alert %><p class="flash alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+
+    <footer class="wrap foot">Arica to La Serena. Bands find dates, venues find bands.</footer>
+  </body>
+</html>

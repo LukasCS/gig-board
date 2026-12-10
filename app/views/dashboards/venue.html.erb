@@ -1,0 +1,25 @@
+<% content_for :title, "Dashboard" %>
+<h1><%= @venue.name %></h1>
+<p><%= link_to "Add an open date", new_slot_path, class: "button small" %> · <%= link_to "Find bands", bands_path(city: @venue.city) %> · <%= link_to "Edit profile", edit_venue_path(@venue) %></p>
+<%= render "dashboards/table", title: "Requests from bands", bookings: @to_answer, viewer: :venue, actions: %i[accept decline], empty: "No requests right now." %>
+<%= render "dashboards/table", title: "Your invitations", bookings: @waiting, viewer: :venue, actions: %i[cancel], empty: "You have no invitations waiting." %>
+<%= render "dashboards/table", title: "Confirmed shows", bookings: @confirmed, viewer: :venue, actions: %i[cancel], empty: "No confirmed shows yet." %>
+
+<section>
+  <h2>Open dates <span class="count"><%= @open_slots.size %></span></h2>
+  <% if @open_slots.empty? %>
+    <p class="empty">No open dates. <%= link_to "Add one", new_slot_path %>.</p>
+  <% else %>
+    <table class="list">
+      <thead><tr><th>Date</th><th>Fee</th><th>Notes</th><th></th></tr></thead>
+      <tbody>
+        <% @open_slots.each do |slot| %>
+          <tr id="<%= dom_id(slot) %>"><td><%= l slot.date, format: :long %></td><td><%= clp(slot.fee_clp) %></td><td><%= slot.notes %></td>
+            <td><%= button_to "Remove", slot, method: :delete, class: "button small secondary" %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</section>
+
+<%= render "dashboards/table", title: "Declined or cancelled", bookings: @closed, viewer: :venue, empty: "Nothing here." %>

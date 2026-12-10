@@ -1,0 +1,32 @@
+<% content_for :title, @band.name %>
+<h1><%= @band.name %></h1>
+<p class="meta"><%= @band.genre %> · <%= @band.city %> · <%= pluralize(@band.members, "member") %></p>
+<% if @band.bio.present? %><p class="bio"><%= simple_format(@band.bio) %></p><% end %>
+<% if current_band == @band %><p><%= link_to "Edit profile", edit_band_path(@band) %></p><% end %>
+
+<% if current_venue %>
+  <section class="card">
+    <h2>Invite <%= @band.name %> to one of your dates</h2>
+    <% if @invitable_slots.any? %>
+      <%= form_with url: bookings_path, class: "form" do |f| %>
+        <%= hidden_field_tag :band_id, @band.id %>
+        <label>Date <%= select_tag :slot_id, options_from_collection_for_select(@invitable_slots, :id, ->(s) { "#{l(s.date, format: :long)} (#{clp(s.fee_clp)})" }) %></label>
+        <label>Message <%= text_area_tag :message, nil, rows: 3, maxlength: 1000 %></label>
+        <%= f.submit "Send invitation", class: "button" %>
+      <% end %>
+    <% else %>
+      <p>You have no open dates left to offer this band. <%= link_to "Add an open date", new_slot_path %>.</p>
+    <% end %>
+  </section>
+<% end %>
+
+<h2>Upcoming shows</h2>
+<% if @gigs.empty? %>
+  <p class="empty">No confirmed shows yet.</p>
+<% else %>
+  <ul>
+    <% @gigs.each do |b| %>
+      <li><%= l b.date, format: :long %> at <%= link_to b.venue.name, b.venue %>, <%= b.venue.city %></li>
+    <% end %>
+  </ul>
+<% end %>

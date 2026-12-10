@@ -1,0 +1,7 @@
+<% content_for :title, "Edit #{@band.name}" %>
+<h1>Edit band profile</h1>
+<%= render "shared/errors", record: @band %>
+<%= form_with model: @band, class: "card form" do |f| %>
+  <%= render "bands/fields", f: f %>
+  <%= f.submit "Save", class: "button" %>
+<% end %>

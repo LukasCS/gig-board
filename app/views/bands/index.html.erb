@@ -1,0 +1,19 @@
+<% content_for :title, "Bands" %>
+<h1>Bands</h1>
+<%= form_with url: bands_path, method: :get, class: "filters" do |f| %>
+  <label>City <%= f.select :city, city_options(@city) %></label>
+  <label>Genre <%= f.select :genre, options_for_select(NorthernChile::GENRES, @genre), include_blank: "Any genre" %></label>
+  <%= f.submit "Filter", name: nil %>
+<% end %>
+<% if @bands.empty? %>
+  <p class="empty">No bands match.</p>
+<% else %>
+  <ul class="grid">
+    <% @bands.each do |band| %>
+      <li class="card" id="<%= dom_id(band) %>">
+        <h3><%= link_to band.name, band %></h3>
+        <p class="meta"><%= band.genre %> · <%= band.city %> · <%= pluralize(band.members, "member") %></p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

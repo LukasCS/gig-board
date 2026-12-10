@@ -1,0 +1,9 @@
+<% content_for :title, "New open date" %>
+<h1>Add an open date</h1>
+<%= render "shared/errors", record: @slot %>
+<%= form_with model: @slot, class: "card form" do |f| %>
+  <label>Date <%= f.date_field :date, min: Date.current, required: true %></label>
+  <label>Fee for the band in CLP (0 = to agree) <%= f.number_field :fee_clp, min: 0, step: 1000 %></label>
+  <label>Notes <%= f.text_field :notes, maxlength: 200, placeholder: "Doors 21:00, backline available" %></label>
+  <%= f.submit "Add date", class: "button" %>
+<% end %>

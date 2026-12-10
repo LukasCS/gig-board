@@ -1,0 +1,5 @@
+<label>Band name <%= f.text_field :name, required: true, maxlength: 80 %></label>
+<label>City <%= f.select :city, NorthernChile::CITIES, prompt: "Choose a city" %></label>
+<label>Genre <%= f.select :genre, NorthernChile::GENRES, prompt: "Choose a genre" %></label>
+<label>Members <%= f.number_field :members, min: 1, max: 30 %></label>
+<label>About the band <%= f.text_area :bio, rows: 4, maxlength: 2000 %></label>

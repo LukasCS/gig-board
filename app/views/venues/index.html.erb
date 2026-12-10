@@ -1,0 +1,18 @@
+<% content_for :title, "Venues" %>
+<h1>Venues</h1>
+<%= form_with url: venues_path, method: :get, class: "filters" do |f| %>
+  <label>City <%= f.select :city, city_options(@city) %></label>
+  <%= f.submit "Filter", name: nil %>
+<% end %>
+<% if @venues.empty? %>
+  <p class="empty">No venues match.</p>
+<% else %>
+  <ul class="grid">
+    <% @venues.each do |venue| %>
+      <li class="card" id="<%= dom_id(venue) %>">
+        <h3><%= link_to venue.name, venue %></h3>
+        <p class="meta"><%= venue.city %> · <%= venue.capacity %> people</p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

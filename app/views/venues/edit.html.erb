@@ -1,0 +1,7 @@
+<% content_for :title, "Edit #{@venue.name}" %>
+<h1>Edit venue profile</h1>
+<%= render "shared/errors", record: @venue %>
+<%= form_with model: @venue, class: "card form" do |f| %>
+  <%= render "venues/fields", f: f %>
+  <%= f.submit "Save", class: "button" %>
+<% end %>

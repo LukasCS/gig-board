@@ -1,0 +1,12 @@
+<%# locals: (title:, bookings:, viewer:, actions: [], empty:) %>
+<section>
+  <h2><%= title %> <span class="count"><%= bookings.size %></span></h2>
+  <% if bookings.empty? %>
+    <p class="empty"><%= empty %></p>
+  <% else %>
+    <table class="list">
+      <thead><tr><th>Date</th><th><%= viewer == :band ? "Venue" : "Band" %></th><th>Fee</th><th>Message</th><th>Status</th><th></th></tr></thead>
+      <tbody><%= render partial: "dashboards/booking", collection: bookings, as: :booking, locals: { viewer: viewer, actions: actions } %></tbody>
+    </table>
+  <% end %>
+</section>

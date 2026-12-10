@@ -1,0 +1,4 @@
+en:
+  date:
+    formats:
+      long: "%a %-d %b %Y"

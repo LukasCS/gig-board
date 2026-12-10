@@ -1,0 +1,7 @@
+<% content_for :title, "Dashboard" %>
+<h1><%= @band.name %></h1>
+<p><%= link_to "Find open dates", root_path(city: @band.city) %> · <%= link_to "Edit profile", edit_band_path(@band) %></p>
+<%= render "dashboards/table", title: "Invitations from venues", bookings: @to_answer, viewer: :band, actions: %i[accept decline], empty: "No invitations right now." %>
+<%= render "dashboards/table", title: "Your requests", bookings: @waiting, viewer: :band, actions: %i[cancel], empty: "You have no requests waiting." %>
+<%= render "dashboards/table", title: "Confirmed shows", bookings: @confirmed, viewer: :band, actions: %i[cancel], empty: "No confirmed shows yet." %>
+<%= render "dashboards/table", title: "Declined or cancelled", bookings: @closed, viewer: :band, empty: "Nothing here." %>
