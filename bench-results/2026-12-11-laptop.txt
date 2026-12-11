@@ -1,0 +1,16 @@
+script/bench.rb on a Windows laptop (Intel Core Ultra 9 275HX), Docker limited to 4 CPUs, ruby:3.3 (3.3.14), production mode, demo data, SQLite. 2026-12-11.
+== bench 300 1
+open dates (all cities)   300 req  p50   10.9 ms  p95   17.6 ms  p99   57.5 ms      81 req/s  non-200: 0
+open dates in Iquique     300 req  p50    3.5 ms  p95    5.8 ms  p99    9.2 ms     268 req/s  non-200: 0
+bands, filtered           300 req  p50    2.0 ms  p95    3.6 ms  p99    5.2 ms     422 req/s  non-200: 0
+venues                    300 req  p50    1.8 ms  p95    3.2 ms  p99    4.5 ms     484 req/s  non-200: 0
+one venue                 300 req  p50    4.7 ms  p95    6.8 ms  p99   10.6 ms     200 req/s  non-200: 0
+one band                  300 req  p50    1.7 ms  p95    3.4 ms  p99    4.9 ms     499 req/s  non-200: 0
+== bench 500 4
+open dates (all cities)   500 req  p50   47.4 ms  p95   98.6 ms  p99  105.8 ms      66 req/s  non-200: 0
+open dates in Iquique     500 req  p50   14.9 ms  p95   20.1 ms  p99   21.3 ms     263 req/s  non-200: 0
+bands, filtered           500 req  p50    8.4 ms  p95   12.0 ms  p99   13.4 ms     454 req/s  non-200: 0
+venues                    500 req  p50    7.9 ms  p95   10.6 ms  p99   11.3 ms     491 req/s  non-200: 0
+one venue                 500 req  p50   17.2 ms  p95   21.1 ms  p99   23.6 ms     231 req/s  non-200: 0
+one band                  500 req  p50    8.6 ms  p95   13.8 ms  p99   16.7 ms     436 req/s  non-200: 0
+

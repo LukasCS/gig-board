@@ -73,7 +73,14 @@ in production mode and requests the main pages. Last run: `CHECK PASSED`.
 | Tests (`bin/rails test`) | 23 tests, 74 assertions, 0 failures |
 | Race check, one date, 20 processes accept at once | 1 accepted, 19 refused, 0 errors |
 | Race check, one band on one day at 20 venues, 20 processes accept at once | 1 accepted, 19 refused, 0 errors |
-| Brakeman security scan | 1 warning: the Ruby version used for testing (3.3.6) has a known issue; use the newest Ruby 3.3 release |
+| Brakeman security scan | 0 warnings. (The first build pinned Ruby 3.3.6 in `.ruby-version`, which Brakeman flags for CVE-2026-132825; the pin is now 3.3.14, the version every check below ran on.) |
+
+`python scripts/see_it_run.py` (Docker, Playwright, Chrome) runs the above in `ruby:3.3` (3.3.14), then uses the
+app in production mode in Chrome with the demo accounts: the city filter, the band asks for one of the demo venue's
+dates, the venue accepts it, and the date then says it is booked. 11 of 11 on 2026-12-11. `--bench` adds
+`script/bench.rb` as below.
+
+![The venue's dashboard in Chrome after accepting the band's request](docs/venue-dashboard.png)
 
 ## Measured speed
 
@@ -104,6 +111,20 @@ Four at a time, 500 requests per page:
 
 No request returned anything other than 200 in any run. The all-cities page
 is the slowest because it lists all 238 open dates on one page.
+
+Run again on a Windows laptop (Intel Core Ultra 9 275HX) on 2026-12-11, in Docker limited to 4 CPUs, Ruby 3.3.14
+(`bench-results/2026-12-11-laptop.txt`):
+
+| Page | One at a time: p50 / p95 / p99, req/s | Four at a time: p50 / p95 / p99, req/s |
+| --- | --- | --- |
+| Open dates, all cities | 10.9 / 17.6 / 57.5, 81 | 47.4 / 98.6 / 105.8, 66 |
+| Open dates, Iquique | 3.5 / 5.8 / 9.2, 268 | 14.9 / 20.1 / 21.3, 263 |
+| Bands, filtered by genre | 2.0 / 3.6 / 5.2, 422 | 8.4 / 12.0 / 13.4, 454 |
+| Venues | 1.8 / 3.2 / 4.5, 484 | 7.9 / 10.6 / 11.3, 491 |
+| One venue | 4.7 / 6.8 / 10.6, 200 | 17.2 / 21.1 / 23.6, 231 |
+| One band | 1.7 / 3.4 / 4.9, 499 | 8.6 / 13.8 / 16.7, 436 |
+
+0 non-200 answers.
 
 To measure again:
 
