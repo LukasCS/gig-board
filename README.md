@@ -8,6 +8,10 @@ one band can have only one confirmed show per day.
 
 Built with Ruby on Rails 8.1 and SQLite. No paid services.
 
+**See it: https://lukascs.github.io/gig-board/** (a recording of a real run on 2026-12-15: the tests, the race check,
+Brakeman and the app in Chrome with the demo accounts, played back step by step with the full output and pictures. The
+app needs its Rails server, which GitHub Pages cannot run; run it yourself with "Run it" below.)
+
 ## What it does
 
 - Sign up as a band or as a venue (one account is one or the other).

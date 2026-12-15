@@ -14,6 +14,7 @@
 The app needs its server, so there is no published page to check. Needs Docker, Playwright and Chrome.
 Exit code 1 when a check fails.
 """
+import os
 import pathlib
 import re
 import subprocess
@@ -32,6 +33,12 @@ COPY = ("apt-get update -qq >/dev/null && apt-get install -y -qq sqlite3 >/dev/n
         " tar --exclude=./tmp --exclude=./log --exclude='*.sqlite3' -cf - . | tar -xf - -C /w && cd /w && mkdir -p tmp log storage")
 PASSWORD = "gigboard-demo"  # the demo password written in README.md and db/seeds.rb
 results = []
+RECORD = os.environ.get("RECORD_SHOTS")   # set by tools/record_run.py: the whole check output and more pictures
+
+
+def snap(page, name):
+    if RECORD:
+        page.screenshot(path=str(pathlib.Path(RECORD) / f"{name}.png"), full_page=True)
 
 
 def check(name, good, detail=""):
@@ -49,6 +56,8 @@ def docker_checks(bench):
     ran = subprocess.run(["docker", "run", "--rm", "--cpus=4", "-v", f"{ROOT}:/src:ro", "-v", GEMS, RUBY, "bash", "-c", script],
                          capture_output=True, timeout=3000)
     said = ran.stdout.decode("utf-8", "replace")
+    if RECORD:
+        print(said, flush=True)
     if not said.strip():
         print(f"     docker exit {ran.returncode}: {ran.stderr.decode('utf-8', 'replace')[-1500:]}")
     print("     " + (re.search(r"ruby \S+", said) or re.search(r"$", said)).group(0))
@@ -142,6 +151,7 @@ def in_chrome(browser):
         page.goto(base + "/dashboard")
         row = page.locator("tr", has_text=note)
         check("the band's dashboard shows the request as pending", row.count() == 1 and "Pending" in row.text_content(), (row.text_content() or "").split())
+        snap(page, "band-dashboard")
         sign_out(page)
 
         sign_in(page, base, "venue@example.com")
@@ -156,6 +166,7 @@ def in_chrome(browser):
         page.screenshot(path=ROOT / "docs" / "venue-dashboard.png", full_page=True)
         page.goto(asked)
         check("the date now says it is booked", "This date is booked." in page.text_content("body"))
+        snap(page, "date-booked")
         sign_out(page)
         check("no script errors", not problems, "; ".join(problems))
     finally:

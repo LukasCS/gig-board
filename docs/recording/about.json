@@ -1,0 +1,30 @@
+{
+ "name": "Gig Board",
+ "repo": "https://github.com/LukasCS/gig-board",
+ "where": "a Windows laptop (Intel Core Ultra 9 275HX; Ruby 3.3.14 and the app in the ruby:3.3 Docker image limited to 4 CPUs; headless Chrome)",
+ "why_recorded": "Gig Board is a Ruby on Rails app with a SQLite database on its server; GitHub Pages can only serve files, so this page shows a recorded run instead.",
+ "summary": "A booking board for bands and venues in northern Chile: venues post open dates, bands ask for one, the other side accepts or declines, and two partial unique indexes make double booking impossible. In this run scripts/see_it_run.py runs scripts/check.sh in Docker (the tests, the race check with 20 operating-system processes, the production pages) and Brakeman, prints all of their output, then starts the app in production mode and uses it in Chrome with the demo accounts: the city filter, the band asks for a date, the venue accepts, and the date says it is booked.",
+ "how_to_run": [
+  "git clone https://github.com/LukasCS/gig-board && cd gig-board",
+  "bundle install",
+  "bin/rails db:prepare     # creates the database and loads the demo data",
+  "bin/rails server         # http://localhost:3000, demo sign-ins band@example.com and venue@example.com, password gigboard-demo",
+  "scripts/check.sh         # tests, race check, production pages",
+  "python scripts/see_it_run.py     # the run recorded here (Docker, Playwright, Chrome)",
+  "python tools/record_run.py --watch \"docs/*.png\" -- python scripts/see_it_run.py   # record it again"
+ ],
+ "step_pattern": "^(ok|FAIL|     race check|     brakeman|\\d+ of \\d+|CHECK)",
+ "numbers": [
+  ["Check", "Result"],
+  ["Tests (bin/rails test)", "23 tests, 74 assertions, 0 failures"],
+  ["Race check, one date, 20 processes accept at once", "1 accepted, 19 refused, 0 errors"],
+  ["Race check, one band on one day at 20 venues, 20 processes accept at once", "1 accepted, 19 refused, 0 errors"],
+  ["Brakeman security scan", "0 warnings"],
+  ["Open dates, all cities, one request at a time (laptop, 4 CPUs)", "p50 10.9 ms, p99 57.5 ms, 81 req/s"],
+  ["Venues, four at a time (laptop, 4 CPUs)", "p50 7.9 ms, p99 11.3 ms, 491 req/s"]
+ ],
+ "numbers_note": "From the README; the speed rows are from bench-results/2026-12-11-laptop.txt, script/bench.rb against the app in production mode. Every request answered 200.",
+ "notes": [
+  "Every band and venue is made up by db/seeds.rb: 80 bands, 24 venues, 238 open dates."
+ ]
+}

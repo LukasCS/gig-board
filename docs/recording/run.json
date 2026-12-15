@@ -1,0 +1,324 @@
+{
+"started": "2026-12-15T18:22:13-03:00",
+"date": "2026-12-15",
+"machine": "Windows 11, Intel(R) Core(TM) Ultra 9 275HX",
+"command": "D:\\MastersPlan\\JobsAPP\\.venv\\Scripts\\python.exe scripts\\see_it_run.py",
+"exit_code": 0,
+"duration_s": 93.5,
+"lines": [
+{
+"t": 63.39,
+"text": "ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]"
+},
+{
+"t": 63.39,
+"text": "check exit 0"
+},
+{
+"t": 63.39,
+"text": "== bundle install"
+},
+{
+"t": 63.39,
+"text": "== tests"
+},
+{
+"t": 63.39,
+"text": "Running 23 tests in a single process (parallelization threshold is 50)"
+},
+{
+"t": 63.39,
+"text": "Run options: --seed 47844"
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "# Running:"
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "......................."
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "Finished in 1.666944s, 13.7977 runs/s, 44.3926 assertions/s."
+},
+{
+"t": 63.39,
+"text": "23 runs, 74 assertions, 0 failures, 0 errors, 0 skips"
+},
+{
+"t": 63.39,
+"text": "== race check (development database)"
+},
+{
+"t": 63.39,
+"text": "Seeded 80 bands, 24 venues, 238 open dates, 352 bookings (44 confirmed)."
+},
+{
+"t": 63.39,
+"text": "Demo sign-ins: band@example.com and venue@example.com, password gigboard-demo"
+},
+{
+"t": 63.39,
+"text": "One slot, 20 simultaneous accepts:      1 accepted, 19 refused, 0 errors; accepted rows in database: 1"
+},
+{
+"t": 63.39,
+"text": "One band, one date, 20 simultaneous accepts: 1 accepted, 19 refused, 0 errors; accepted rows in database: 1"
+},
+{
+"t": 63.39,
+"text": "race check passed"
+},
+{
+"t": 63.39,
+"text": "== production smoke test"
+},
+{
+"t": 63.39,
+"text": "Seeded 80 bands, 24 venues, 238 open dates, 352 bookings (44 confirmed)."
+},
+{
+"t": 63.39,
+"text": "Demo sign-ins: band@example.com and venue@example.com, password gigboard-demo"
+},
+{
+"t": 63.39,
+"text": "Seed data already present, nothing to do."
+},
+{
+"t": 63.39,
+"text": "GET / -> 200"
+},
+{
+"t": 63.39,
+"text": "GET /?city=Iquique -> 200"
+},
+{
+"t": 63.39,
+"text": "GET /bands -> 200"
+},
+{
+"t": 63.39,
+"text": "GET /venues -> 200"
+},
+{
+"t": 63.39,
+"text": "GET /bands/1 -> 200"
+},
+{
+"t": 63.39,
+"text": "GET /venues/1 -> 200"
+},
+{
+"t": 63.39,
+"text": "GET /session/new -> 200"
+},
+{
+"t": 63.39,
+"text": "GET /registration/new -> 200"
+},
+{
+"t": 63.39,
+"text": "GET /dashboard (signed out) -> 302 (expect 302)"
+},
+{
+"t": 63.39,
+"text": "CHECK PASSED"
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "== Brakeman Report =="
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "Application Path: /w"
+},
+{
+"t": 63.39,
+"text": "Rails Version: 8.1.4.1"
+},
+{
+"t": 63.39,
+"text": "Brakeman Version: 8.1.1"
+},
+{
+"t": 63.39,
+"text": "Scan Date: 2026-12-15 21:23:16 +0000"
+},
+{
+"t": 63.39,
+"text": "Duration: 0.359473677 seconds"
+},
+{
+"t": 63.39,
+"text": "Checks Run: BasicAuth, BasicAuthTimingAttack, CSRFTokenForgeryCVE, ContentTag, CookieSerialization, CreateWith, CrossSiteScripting, DefaultRoutes, Deserialize, DetailedExceptions, DigestDoS, DynamicFinders, EOLRails, EOLRuby, EscapeFunction, Evaluation, Execute, FileAccess, FileDisclosure, FilterSkipping, ForgerySetting, HeaderDoS, I18nXSS, JRubyXML, JSONEncoding, JSONEntityEscape, JSONParsing, LinkTo, LinkToHref, MailTo, MassAssignment, MimeTypeDoS, ModelAttrAccessible, ModelAttributes, ModelSerialize, NestedAttributes, NestedAttributesBypass, NumberToCurrency, PageCachingCVE, Pathname, PermitAttributes, QuoteTableName, Ransack, Redirect, RegexDoS, Render, RenderDoS, RenderInline, RenderRCE, ResponseSplitting, RouteDoS, Ruby2Shell, SQL, SQLCVEs, SSLVerify, SafeBufferManipulation, SanitizeConfigCve, SanitizeMethods, SelectTag, SelectVulnerability, Send, SendFile, SessionManipulation, SessionSettings, SimpleFormat, SingleQuotes, SkipBeforeFilter, SprocketsPathTraversal, StripTags, SymbolDoSCVE, TemplateInjection, TranslateBug, UnsafeReflection, UnsafeReflectionMethods, ValidationRegex, VerbConfusion, WeakRSAKey, WithoutProtection, XMLDoS, YAMLParsing"
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "== Overview =="
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "Controllers: 9"
+},
+{
+"t": 63.39,
+"text": "Models: 8"
+},
+{
+"t": 63.39,
+"text": "Templates: 19"
+},
+{
+"t": 63.39,
+"text": "Errors: 0"
+},
+{
+"t": 63.39,
+"text": "Security Warnings: 0"
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "== Warning Types =="
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "No warnings found"
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": ""
+},
+{
+"t": 63.39,
+"text": "     ruby 3.3.14"
+},
+{
+"t": 63.39,
+"text": "ok   bin/rails test passes 23 runs, 74 assertions, 0 failures, 0 errors"
+},
+{
+"t": 63.39,
+"text": "     race check: One slot, 20 simultaneous accepts:      1 accepted, 19 refused, 0 errors; accepted rows in database: 1"
+},
+{
+"t": 63.39,
+"text": "     race check: One band, one date, 20 simultaneous accepts: 1 accepted, 19 refused, 0 errors; accepted rows in database: 1"
+},
+{
+"t": 63.39,
+"text": "ok   scripts/check.sh passes: tests, race check, production pages "
+},
+{
+"t": 63.39,
+"text": "     brakeman: Security Warnings: 0"
+},
+{
+"t": 87.5,
+"text": "ok   the app starts in production mode in Docker "
+},
+{
+"t": 87.95,
+"text": "ok   the open dates are listed and the city filter narrows them 100 open dates, 7 in Iquique"
+},
+{
+"t": 88.88,
+"text": "ok   the demo venue signs in and sees its dashboard Club Socavón"
+},
+{
+"t": 89.39,
+"text": "ok   the demo band asks for one of the venue's open dates http://127.0.0.1:13056/slots/1"
+},
+{
+"t": 89.45,
+"text": "ok   the band's dashboard shows the request as pending ['Fri', '18', 'Dec', '2026', 'Club', 'Socavón,', 'Mejillones', '$150.000', 'see_it_run', '1797369822', 'Pending', 'Cancel']"
+},
+{
+"t": 89.88,
+"text": "ok   the venue sees the band's request with Accept and Decline "
+},
+{
+"t": 90.01,
+"text": "ok   Accept books the show: the request now says Accepted Fri 18 Dec 2026 Salitre Nocturno (Electronic, Alto Hospicio) $150.000 see_it_run 1797369822 Accepted Cancel"
+},
+{
+"t": 90.12,
+"text": "ok   the date now says it is booked "
+},
+{
+"t": 90.24,
+"text": "ok   no script errors "
+},
+{
+"t": 90.85,
+"text": "11 of 11"
+}
+],
+"shots": [
+{
+"t": 88.19,
+"file": "shot-01.png",
+"source": "open-dates.png"
+},
+{
+"t": 89.49,
+"file": "shot-02.png",
+"source": "band-dashboard.png"
+},
+{
+"t": 90.08,
+"file": "shot-03.png",
+"source": "venue-dashboard.png"
+},
+{
+"t": 90.16,
+"file": "shot-04.png",
+"source": "date-booked.png"
+}
+]
+}
